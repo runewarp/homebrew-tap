@@ -35,6 +35,14 @@ class Runewarp < Formula
     end
   end
 
+  service do
+    run macos: [opt_bin/"runewarp", "run"]
+    keep_alive true
+    stop_timeout 90
+    log_path var/"log/runewarp.log"
+    error_log_path var/"log/runewarp.log"
+  end
+
   test do
     assert_match(/\Arunewarp \d+\.\d+\.\d+/, shell_output("#{bin}/runewarp --version"))
   end
